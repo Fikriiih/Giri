@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Central Command Flowchart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        .title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .flowchart {
+            position: relative;
+            width: 100%;
+            min-height: 800px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .flowchart-content {
+            position: relative;
+            width: 900px;
+            height: 800px;
+            margin: 0 auto;
+        }
+        
+        .node {
+            position: absolute;
+            padding: 12px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 140px;
+            word-wrap: break-word;
+        }
+        
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        /* Central Command - Purple */
+        .central { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+        
+        /* Main Teams - Blue variants */
+        .team { background: linear-gradient(135deg, #667eea, #764ba2); }
+        
+        /* Sub Functions - Green variants */
+        .function { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        
+        /* Activities - Orange variants */
+        .activity { background: linear-gradient(135deg, #fa709a, #fee140); }
+        
+        /* Results - Red variants */
+        .result { background: linear-gradient(135deg, #ff6b6b, #ee5a52); }
+        
+        /* Final Outcome - Dark */
+        .outcome { background: linear-gradient(135deg, #2c3e50, #34495e); }
+        
+        .arrow {
+            position: absolute;
+            z-index: 0;
+        }
+        
+        .arrow-line {
+            stroke: #667eea;
+            stroke-width: 3;
+            fill: none;
+            marker-end: url(#arrowhead);
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .arrow-line:hover {
+            stroke: #ff6b6b;
+            stroke-width: 4;
+        }
+        
+        /* Positioning - menggunakan koordinat relatif terhadap container 900px */
+        .central-node { 
+            top: 50px; 
+            left: 50%; 
+            transform: translateX(-50%);
+        }
+        
+        /* Main Teams Row 1 */
+        .team-1 { top: 150px; left: 8%; }
+        .team-2 { top: 150px; left: 25%; }
+        .team-3 { top: 150px; left: 42%; }
+        .team-4 { top: 150px; left: 59%; }
+        .team-5 { top: 150px; left: 76%; }
+        
+        /* Main Teams Row 2 */
+        .team-6 { top: 250px; left: 16%; }
+        .team-7 { top: 250px; left: 33%; }
+        .team-8 { top: 650px; left: 65%; }
+        .team-9 { top: 250px; left: 67%; }
+        
+        /* Functions */
+        .func-1 { top: 350px; left: 12%; }
+        .func-2 { top: 350px; left: 29%; }
+        .func-3 { top: 350px; left: 46%; }
+        .func-4 { top: 350px; left: 63%; }
+        
+        /* Activities */
+        .act-1 { top: 450px; left: 20%; }
+        .act-2 { top: 450px; left: 37%; }
+        .act-3 { top: 450px; left: 54%; }
+        .act-4 { top: 450px; left: 71%; }
+        
+        /* Customer Acquisition */
+        .customer { top: 550px; left: 50%; transform: translateX(-50%); }
+        
+        /* Final nodes */
+        .warehouse { top: 650px; left: 65%; }
+        .fulfillment { top: 650px; left: 30%; }
+        
+        .legend {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .flowchart-content {
+                width: 100%;
+                transform: scale(0.8);
+                transform-origin: top center;
+            }
+            .title {
+                font-size: 1.8em;
+            }
+            .legend {
+                position: relative;
+                margin-bottom: 20px;
+                right: auto;
+                top: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .flowchart-content {
+                transform: scale(0.6);
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Marketing Central Command</h1>
+        
+        
+         <div class="legend-item">
+                <div class="legend-color central"></div>
+                <span>Central Command</span>
+                </div>
+            <div class="legend-item">
+                <div class="legend-color team"></div>
+                <span>Teams</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color function"></div>
+                <span>Functions</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color activity"></div>
+                <span>Activities</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color result"></div>
+                <span>Results</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color outcome"></div>
+                <span>Outcomes</span>
+            </div>
+        </div>
+        
+        <div class="flowchart">
+            <div class="flowchart-content">
+                <!-- SVG for arrows -->
+                <svg width="100%" height="850" style="position: absolute; top: 0; left: 0; z-index: 0;">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+                                refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#667eea" />
+                        </marker>
+                    </defs>
+                    
+                    <!-- Central Command to Main Teams -->
+                    <line class="arrow-line" x1="50%" y1="110" x2="10%" y2="150" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="27%" y2="150" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="44%" y2="150" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="61%" y2="150" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="78%" y2="150" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="18%" y2="250" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="35%" y2="250" />
+                    <line class="arrow-line" x1="50%" y1="110" x2="69%" y2="250" />
+                    
+                    <!-- Teams to Functions -->
+                    <line class="arrow-line" x1="10%" y1="190" x2="14%" y2="350" />
+                    <line class="arrow-line" x1="10%" y1="190" x2="31%" y2="350" />
+                    <line class="arrow-line" x1="27%" y1="190" x2="48%" y2="350" />
+                    <line class="arrow-line" x1="27%" y1="190" x2="65%" y2="350" />
+                    
+                    <!-- Functions to Activities -->
+                    <line class="arrow-line" x1="14%" y1="390" x2="61%" y2="450" />
+                    <line class="arrow-line" x1="31%" y1="390" x2="78%" y2="450" />
+                    <line class="arrow-line" x1="48%" y1="390" x2="56%" y2="450" />
+                    <line class="arrow-line" x1="65%" y1="390" x2="73%" y2="450" />
+                    
+                    <!-- Affiliate Network to Admin Toko -->
+                    <line class="arrow-line" x1="22%" y1="450" x2="18%" y2="250" />
+                    
+                    <!-- Activities to Customer Acquisition -->
+                    <line class="arrow-line" x1="39%" y1="490" x2="50%" y2="550" />
+                    <line class="arrow-line" x1="56%" y1="490" x2="50%" y2="550" />
+                    <line class="arrow-line" x1="73%" y1="490" x2="50%" y2="550" />
+                    <line class="arrow-line" x1="22%" y1="490" x2="50%" y2="550" />
+                    
+                    <!-- Customer Acquisition to both final nodes -->
+                    <line class="arrow-line" x1="50%" y1="590" x2="32%" y2="650" />
+                    <line class="arrow-line" x1="50%" y1="590" x2="67%" y2="650" />
+                    
+                    <!-- Admin Produksi to Admin Gudang -->
+                    <line class="arrow-line" x1="69%" y1="290" x2="67%" y2="650" />
+                </svg>
+                
+                <!-- Central Command -->
+                <div class="node central central-node">MARKETING<br>CENTRAL COMMAND</div>
+            
+            <!-- Main Teams -->
+            <div class="node team team-1">Product Strategy<br>Team</div>
+            <div class="node team team-2">R&D Team</div>
+            <div class="node team team-3">Affiliator<br>Management</div>
+            <div class="node team team-4">Marketplace Ads<br>Manager</div>
+            <div class="node team team-5">KOL<br>Management</div>
+            
+            <div class="node team team-6">Admin Toko<br>Online</div>
+            <div class="node team team-7">Content Creator<br>Team</div>
+            <div class="node team team-8">Admin<br>Gudang</div>
+            <div class="node team team-9">Admin<br>Produksi</div>
+            
+            <!-- Functions -->
+            <div class="node function func-1">Market<br>Research</div>
+            <div class="node function func-2">Product<br>Positioning</div>
+            <div class="node function func-3">Product<br>Innovation</div>
+            <div class="node function func-4">Technical<br>Documentation</div>
+            
+            <!-- Activities -->
+            <div class="node activity act-1">Affiliate<br>Network</div>
+            <div class="node activity act-2">Paid<br>Advertising</div>
+            <div class="node activity act-3">Influencer<br>Content</div>
+            <div class="node activity act-4">Brand<br>Content</div>
+            
+            <!-- Results -->
+            <div class="node result customer">Customer<br>Acquisition</div>
+            
+            <!-- Final Outcomes -->
+            <div class="node outcome warehouse">Admin<br>Gudang</div>
+            <div class="node outcome fulfillment">Order<br>Fulfillment</div>
+        </div>
+    </div>
+
+    <script>
+        // Add hover effects and interactivity
+        document.querySelectorAll('.node').forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                node.style.zIndex = '10';
+            });
+            
+            node.addEventListener('mouseleave', () => {
+                node.style.zIndex = '1';
+            });
+        });
+
+        // Add click event for mobile
+        document.querySelectorAll('.node').forEach(node => {
+            node.addEventListener('click', () => {
+                const tooltip = document.createElement('div');
+                tooltip.textContent = 'Komponen: ' + node.textContent.trim();
+                tooltip.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: rgba(0,0,0,0.8);
+                    color: white;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    z-index: 1000;
+                `;
+                document.body.appendChild(tooltip);
+                
+                setTimeout(() => {
+                    document.body.removeChild(tooltip);
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
